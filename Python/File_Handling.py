@@ -23,15 +23,16 @@ data = file.read()  # Read the entire file
 file.close()  # Close the file
 print(data)  # Print the data to the console
 
-# x create a new file and write data to it
-file = open("new_example.txt", "x")  # Open a new file in exclusive creation mode
-file.write("This is a new example file created using exclusive creation mode.\n")  #Write data to the new file
-file.close()  # Close the file
+# # x create a new file and write data to it
+# file = open("new_example.txt", "x")  # Open a new file in exclusive creation mode
+# file.write("This is a new example file created using exclusive creation mode.\n")  #Write data to the new file
+# file.close()  # Close the file
 
-# Delete the file
-import os  # Import the os module to handle file operations
-os.remove("new_example.txt")  # Delete the new_example.txt file
-print("File deleted successfully.")  # Print a confirmation message
+
+# # Delete the file
+# import os  # Import the os module to handle file operations
+# os.remove("new_example.txt")  # Delete the new_example.txt file
+# print("File deleted successfully.")  # Print a confirmation message
 
 
 
@@ -40,3 +41,11 @@ print("File deleted successfully.")  # Print a confirmation message
 # "w"	Write	   Overwrites content
 # "a"	Append	   Adds content
 # "x"	Exclusive  creation	Raises an error
+
+# context management
+
+with open("example.txt", "a") as f:
+    f.write("hhhhhh.\n")
+    f.write("hhhhhh.\n")
+    f.write("hhhhhh.\n")
+

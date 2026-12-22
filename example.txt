@@ -1,3 +1,6 @@
 Hello, this is an example file.
 This file is created using Python's file handling capabilities.
 Appending new data to the file.
+hhhhhh.
+hhhhhh.
+hhhhhh.
