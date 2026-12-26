@@ -10,15 +10,25 @@ llm = OpenAI(
     base_url='https://api.groq.com/openai/v1'
 )
 
+messages = []
+
 def bot(message):
+ messages.append({
+    'role': 'user',
+    'content': message
+ })
  response = llm.chat.completions.create(
    model= 'openai/gpt-oss-120b',
-   messages = [{
-     'role': 'user',
-     'content': message
-   }])
+   messages = messages)
+
+ response_text =response.choices[0].message.content
+ messages.append({
+   'role': 'assistant',
+   'content': response_text
+ }) 
  
- return response.choices[0].message.content
+ return response_text
+
 def chat():
    while True:
      user_input = input('Ask something: (type "q" to terminate):'.strip().lower())
