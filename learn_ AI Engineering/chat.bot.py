@@ -5,55 +5,70 @@ dotenv.load_dotenv()
 
 api_key = os.getenv("GROQ_API_KEY")
 
-llm = OpenAI(
-    api_key=api_key,
-    base_url='https://api.groq.com/openai/v1'
-)
+class ChatBot:
+  def __init__(self):
 
-messages = [
-  {
-    'role': 'system',
-    'content': '''You are a helpful assistant. Your name is Priya_bot. 
-    Introduce yourself in the first message.Give short and helpful answer'''
-  }
-]
+     self.llm = OpenAI(
+     api_key=api_key,
+     base_url='https://api.groq.com/openai/v1'
+     )
 
-tokens_count = 0
+     self.messages = [
+        {
+          'role': 'system',
+          'content': '''You are a helpful assistant. Your name is Priya_bot. 
+        Introduce yourself in the first message.Give short and helpful answer'''
+        }
+         ]
 
-def bot(message):
- global tokens_count
- messages.append({
-    'role': 'user',
-    'content': message
- })
- response = llm.chat.completions.create(
-   model= 'openai/gpt-oss-120b',
-   messages = messages)
+     self.tokens_count = 0
 
- response_text =response.choices[0].message.content
- messages.append({
-   'role': 'assistant',
-   'content': response_text
- }) 
+  def bot(self,message):
+    self.messages.append({
+       'role': 'user',
+       'content': message
+    })
+    response = self.llm.chat.completions.create(
+      model='openai/gpt-oss-120b',
+      messages=self.messages)
 
- tokens_count = tokens_count + response.usage.total_tokens
- return response_text
+    response_text = response.choices[0].message.content
+    self.messages.append({
+      'role': 'assistant',
+      'content': response_text
+    })
 
-def chat():
-   while True:
-     user_input = input('Ask something: (type "q" to terminate):'.strip().lower())
-     if user_input == 'q':
-       print("Good Luck")
-       break
-     bot_answer = bot(user_input)
-  
-     print(bot_answer)
+    self.tokens_count += response.usage.total_tokens
+    return response_text
+
+  def chat(self):
+    while True:
+      user_input = input('Ask something: (type "q" to terminate): ').strip().lower()
+      if user_input == 'q':
+        print("Good Luck")
+        break
+      bot_answer = self.bot(user_input)
+
+      print(bot_answer)
+
+  def report(self):
+    for message in self.messages:
+      print(message)
+
+    print(f'consume token: {self.tokens_count}')
+
 
 def main():
- chat()
+  bot = ChatBot()
+  bot.chat()
+  bot.report()
+
+
+ 
+
 if __name__ == '__main__': 
-  main()
-  print(f'consume {tokens_count}')
+   main()
+
 
   # python -m pipenv run python chat.bot.py
 
