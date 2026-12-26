@@ -21,10 +21,14 @@ def bot(message):
  return response.choices[0].message.content
 
 def main():
-  user_input = input('Ask something:')
-  bot_answer = bot(user_input)
+  while True:
+   user_input = input('Ask something: (type "q" to terminate):'.strip().lower())
+   if user_input == 'q':
+     print("Good Luck")
+     break
+   bot_answer = bot(user_input)
 
-  print(bot_answer)
+   print(bot_answer)
 if __name__ == '__main__': 
   main()
 
