@@ -18,7 +18,10 @@ messages = [
   }
 ]
 
+tokens_count = 0
+
 def bot(message):
+ global tokens_count
  messages.append({
     'role': 'user',
     'content': message
@@ -32,7 +35,8 @@ def bot(message):
    'role': 'assistant',
    'content': response_text
  }) 
- 
+
+ tokens_count = tokens_count + response.usage.total_tokens
  return response_text
 
 def chat():
@@ -49,6 +53,7 @@ def main():
  chat()
 if __name__ == '__main__': 
   main()
+  print(f'consume {tokens_count}')
 
   # python -m pipenv run python chat.bot.py
 
