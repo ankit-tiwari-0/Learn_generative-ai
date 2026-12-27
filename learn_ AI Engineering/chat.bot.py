@@ -56,6 +56,11 @@ class ChatBot:
         print("Good Luck")
         break
       print(encoding.encode(user_input))
+      token_size = (len(encoding.encode(user_input))) #use of this is to add prompt limit
+
+      if token_size > 10:
+        print("Tera Token bahut baada hai")
+        continue
       bot_answer = self.bot(user_input)
 
       print(bot_answer)
