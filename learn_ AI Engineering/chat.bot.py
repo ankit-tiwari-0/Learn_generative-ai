@@ -19,9 +19,11 @@ class ChatBot:
           'content': '''You are a helpful assistant. Your name is Priya_bot. 
         Introduce yourself in the first message.Give short and helpful answer'''
         }
-         ]
+         ] 
 
      self.tokens_count = 0
+     self.input_token = 0
+     self.output_token = 0
 
   def bot(self,message):
     self.messages.append({
@@ -39,6 +41,9 @@ class ChatBot:
     })
 
     self.tokens_count += response.usage.total_tokens
+    self.input_token += response.usage.prompt_tokens
+    self.output_token += response.usage.completion_tokens
+
     return response_text
 
   def chat(self):
@@ -57,6 +62,7 @@ class ChatBot:
 
     print(f'consume token: {self.tokens_count}')
 
+    print(f'${(self.input_token * 0.05 + self.output_token * 0.08) / 1000000}')
 
 def main():
   bot = ChatBot()

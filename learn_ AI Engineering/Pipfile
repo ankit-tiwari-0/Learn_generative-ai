@@ -6,5 +6,6 @@ name = "pypi"
 [packages]
 openai = "*"
 python-dotenv = "*"
+tiktoken = "*"
 
 [dev-packages]
