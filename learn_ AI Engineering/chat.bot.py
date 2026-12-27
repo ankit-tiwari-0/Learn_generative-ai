@@ -1,6 +1,8 @@
 import os
 import dotenv
 from openai import OpenAI
+import tiktoken
+
 dotenv.load_dotenv()
 
 api_key = os.getenv("GROQ_API_KEY")
@@ -47,11 +49,13 @@ class ChatBot:
     return response_text
 
   def chat(self):
+    encoding = tiktoken.get_encoding('cl100k_base')
     while True:
       user_input = input('Ask something: (type "q" to terminate): ').strip().lower()
       if user_input == 'q':
         print("Good Luck")
         break
+      print(encoding.encode(user_input))
       bot_answer = self.bot(user_input)
 
       print(bot_answer)
