@@ -40,7 +40,35 @@ class ChatBot:
      self.messages = [*system_messages, *trime_message]
 
 
-  
+  def summarize_messages(self):
+     if self.iteration % 5 != 0:
+        return
+     system_messages = [m for m in self.messages if m['role'] == 'system']
+     other_messages = [m for m in self.messages if m['role'] != 'system']
+     other_messages[0:5]
+     other_messages[5:0]
+
+     early_messages, last_messages = (
+     other_messages[0:5], other_messages[5:])
+
+     response = self.llm.chat.completions.create(
+      model='openai/gpt-oss-20b',
+      messages=[
+        {
+          'role': 'system',
+          'content': 'Summarize these messages concisely, keeping key facts and decisions.'
+        }, *early_messages
+      ]
+     )
+
+     summarized_message = {
+      'role': 'system',
+      'content': f'''This is a summary of the five early messages:
+      {response.choices[0].message.content}'''
+     }
+     self.messages = [*system_messages, summarized_message, *last_messages]
+     print("succefull")
+    
      
   def bot(self, message):
     self.messages.append({
@@ -75,7 +103,8 @@ class ChatBot:
         'role': 'assistant',
         'content': response_text
     })
-    self.trime_message()
+    # self.trime_message()
+    self.summarize_messages()
 
     return response_text
 
@@ -92,7 +121,7 @@ class ChatBot:
       if token_size > 20:
         print("Tera Token bahut baada hai")
         continue
-      if self.tokens_count > 1000:
+      if self.tokens_count > 300:
         print("your total limit is exceeded for today")
         break
       self.bot(user_input)
