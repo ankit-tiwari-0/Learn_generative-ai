@@ -26,7 +26,22 @@ class ChatBot:
      self.tokens_count = 0
      self.input_token = 0
      self.output_token = 0
+     self.iteration = 0
 
+  
+  def trime_message(self, max_number=4):
+     if len(self.messages) < max_number:
+        return
+     system_messages = [m for m in self.messages if m['role'] == 'system']
+     other_messages = [m for m in self.messages if m['role'] != 'system']
+
+     trime_message = other_messages[-max_number:]
+
+     self.messages = [*system_messages, *trime_message]
+
+
+  
+     
   def bot(self, message):
     self.messages.append({
         'role': 'user',
@@ -60,6 +75,7 @@ class ChatBot:
         'role': 'assistant',
         'content': response_text
     })
+    self.trime_message()
 
     return response_text
 
@@ -73,10 +89,10 @@ class ChatBot:
       print(encoding.encode(user_input))
       token_size = (len(encoding.encode(user_input))) #use of this is to add prompt limit
 
-      if token_size > 10:
+      if token_size > 20:
         print("Tera Token bahut baada hai")
         continue
-      if self.tokens_count > 300:
+      if self.tokens_count > 1000:
         print("your total limit is exceeded for today")
         break
       self.bot(user_input)
