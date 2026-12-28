@@ -129,7 +129,12 @@ class ChatBot:
 
   def report(self):
     for message in self.messages:
-      print(message)
+        print(f"\nRole: {message['role']}")
+        print(f"Content: {message['content']}")
+        print("-" * 50)
+
+    print(f'consume token: {self.tokens_count}')
+    print(f'${(self.input_token * 0.05 + self.output_token * 0.08) / 1000000}')
 
     print(f'consume token: {self.tokens_count}')
 
