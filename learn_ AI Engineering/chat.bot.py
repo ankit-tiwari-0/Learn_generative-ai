@@ -27,24 +27,39 @@ class ChatBot:
      self.input_token = 0
      self.output_token = 0
 
-  def bot(self,message):
+  def bot(self, message):
     self.messages.append({
-       'role': 'user',
-       'content': message
+        'role': 'user',
+        'content': message
     })
+
     response = self.llm.chat.completions.create(
-      model='openai/gpt-oss-120b',
-      messages=self.messages)
+        model='openai/gpt-oss-120b',
+        messages=self.messages,
+        stream=True
+    )
 
-    response_text = response.choices[0].message.content
+    response_text = ''
+
+    for chunk in response:
+        if chunk.choices:
+            delta = chunk.choices[0].delta.content
+
+            if delta:
+                print(delta, end='', flush=True)
+                response_text += delta
+
+        if chunk.usage:
+            self.tokens_count += chunk.usage.total_tokens
+            self.input_token += chunk.usage.prompt_tokens
+            self.output_token += chunk.usage.completion_tokens
+
+    print()
+
     self.messages.append({
-      'role': 'assistant',
-      'content': response_text
+        'role': 'assistant',
+        'content': response_text
     })
-
-    self.tokens_count += response.usage.total_tokens
-    self.input_token += response.usage.prompt_tokens
-    self.output_token += response.usage.completion_tokens
 
     return response_text
 
@@ -61,9 +76,11 @@ class ChatBot:
       if token_size > 10:
         print("Tera Token bahut baada hai")
         continue
-      bot_answer = self.bot(user_input)
+      if self.tokens_count > 300:
+        print("your total limit is exceeded for today")
+        break
+      self.bot(user_input)
 
-      print(bot_answer)
 
   def report(self):
     for message in self.messages:
