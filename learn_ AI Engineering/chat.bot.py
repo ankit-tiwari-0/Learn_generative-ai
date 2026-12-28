@@ -41,12 +41,11 @@ class ChatBot:
 
 
   def summarize_messages(self):
+     self.iteration += 1
      if self.iteration % 5 != 0:
         return
      system_messages = [m for m in self.messages if m['role'] == 'system']
      other_messages = [m for m in self.messages if m['role'] != 'system']
-     other_messages[0:5]
-     other_messages[5:0]
 
      early_messages, last_messages = (
      other_messages[0:5], other_messages[5:])
@@ -121,24 +120,20 @@ class ChatBot:
       if token_size > 20:
         print("Tera Token bahut baada hai")
         continue
-      if self.tokens_count > 300:
+      if self.tokens_count > 5000:
         print("your total limit is exceeded for today")
         break
       self.bot(user_input)
 
 
   def report(self):
-    for message in self.messages:
-        print(f"\nRole: {message['role']}")
-        print(f"Content: {message['content']}")
-        print("-" * 50)
+        for message in self.messages:
+            print(message)
 
-    print(f'consume token: {self.tokens_count}')
-    print(f'${(self.input_token * 0.05 + self.output_token * 0.08) / 1000000}')
+        print(f'Consumed tokens: {self.tokens_count} ')
+        print(
+            f'$: {(self.input_token * 0.05 + self.output_token * 0.08) / 1_000_000}')
 
-    print(f'consume token: {self.tokens_count}')
-
-    print(f'${(self.input_token * 0.05 + self.output_token * 0.08) / 1000000}')
 
 def main():
   bot = ChatBot()
