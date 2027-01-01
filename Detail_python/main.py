@@ -44,4 +44,20 @@ elif temperature > 30:
 else:
     print("thik h ")
 
-    
+
+age = 25
+has_license = True
+
+if age >= 18 and has_license:
+    print("u can drive")
+
+weekend = False
+holiday = False    
+
+if weekend or holiday:
+    print("np work")
+
+else:
+    print("go to work") 
+
+
