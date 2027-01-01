@@ -60,4 +60,20 @@ if weekend or holiday:
 else:
     print("go to work") 
 
+for i in range(5):
+    print("hello")
+
+for i in range(1,5):
+    print(i)
+
+for i in range(0, 20, 4):
+    print(i)    
+
+count = 0
+
+while count <= 5:
+    print(f'count is {count}')
+    count += 1
+
+
 
