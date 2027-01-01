@@ -76,4 +76,23 @@ while count <= 5:
     count += 1
 
 
+#Data structures
 
+number = [1,2,3,4]
+
+number.append(5)
+print(number)
+
+number.insert(1,6)
+print(number)
+
+addtional = [4,4,5,5]
+
+number.extend(addtional)
+
+print(number)
+
+print(number.count(4))
+
+number.sort()
+print(number)
