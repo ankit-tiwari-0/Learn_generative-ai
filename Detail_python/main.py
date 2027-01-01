@@ -33,6 +33,15 @@ age = 80
 can_vote = age >= 18
 print(can_vote)
 
+temperature = 24
+  
+if temperature > 25:   
+    print("it is hot")
 
+elif temperature > 30:
+    print("v hot")
 
-# %%
+else:
+    print("thik h ")
+
+    
