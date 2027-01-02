@@ -358,3 +358,135 @@ print("Second Chai Size:", order_two.size)
 # Method = Class ke andar defined function.
 #
 # ============================================================
+
+
+class student:
+    def __init__(self,name, roll, classs):
+        self.name = name
+        self.roll= roll
+        self.classs = classs
+
+    def detail_st(self):
+            return(
+                  f"name of student: {self.name}\n"
+                 f"name of roll: {self.roll}\n"
+                f"name of class: {self.classs}"
+        )
+            
+
+s1 = student('ankit', 2, 4)
+
+print(s1.detail_st())
+
+class Bank_aC:
+    def __init__(self, ac_holder,balance):
+         self.name = ac_holder
+         self.money = balance
+
+    def show_bal(self):
+         return(
+              f"name of ac_holder is:{self.name}\n"
+              f"bal of Ac {self.money}"
+         )  
+
+    def deposit(self,deposit):
+        add = self.money + deposit      
+        return (
+             f"updated amout in bank {add}"
+        )
+
+    def withdraw(self,reduce):
+         sub = self.money - reduce
+         return(
+              f"currenct money {sub}"
+         )
+
+
+p1 = Bank_aC("ank",5000)
+print(p1.show_bal())     
+print(p1.deposit(200))     
+print(p1.withdraw(2000))     
+
+class Student:
+    def __init__(self, name):
+        self.name = name
+        self.college = "Delhi University"
+        self.age = 20
+
+    def show_details(self):
+        print(f"Name: {self.name}")
+        print(f"College: {self.college}")
+        print(f"Age: {self.age}")
+
+student1 = Student("Ankit")
+student2 = Student("Rahul")
+
+
+print(student2.show_details())
+
+class Student:
+    def __init__(self, name):
+        # __init__ is a constructor. Jab hum class ka object banate hain,
+        # toh ye automatically call hota hai.
+
+        # Constructor mein 2 parameters hain:
+        # 1. self = Current object ko represent karta hai.
+        # 2. name = Ye value hum object banate time pass karte hain.
+
+        self.name = name
+        # Yahan name ki value object ke andar store ho rahi hai.
+        # self.name = Object ka attribute (variable).
+        # name = Constructor mein receive hui value.
+
+        self.college = "Delhi University"
+        # Yahan humne college ki value directly assign kar di.
+        # Isliye object banate time college pass karne ki zaroorat nahi.
+        # Ye default value hai, permanently fixed nahi.
+        # Baad mein change bhi kar sakte hain.
+
+        self.age = 20
+        # Same concept: Age ki default value 20 hai.
+        # Iske liye bhi constructor mein alag argument nahi diya.
+
+
+# OBJECT CREATION
+student1 = Student("Ankit")
+# Yahan hum Student class ka object bana rahe hain.
+# Sirf "Ankit" pass kiya because constructor mein
+# self aur name parameters hain.
+#
+# Python automatically self mein student1 object pass karta hai.
+# Humein manually self pass nahi karna hota.
+#
+# Object create hone ke baad:
+# student1.name = "Ankit"
+# student1.college = "Delhi University"
+# student1.age = 20
+
+
+# SECOND OBJECT
+student2 = Student("Rahul")
+# Same class se ek aur object create kiya.
+# Is object ke attributes ki apni separate values hongi.
+#
+# student2.name = "Rahul"
+# student2.college = "Delhi University"
+# student2.age = 20
+
+
+# CHANGING ATTRIBUTE
+student1.age = 21
+# Hum student1 ki age change kar rahe hain.
+# Sirf student1 ki age change hogi.
+# student2 ki age abhi bhi 20 rahegi.
+
+
+# PRINTING DETAILS
+print(student1.name)
+print(student1.college)
+print(student1.age)
+
+# Output:
+# Ankit
+# Delhi University
+# 21
