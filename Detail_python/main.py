@@ -96,3 +96,35 @@ print(number.count(4))
 
 number.sort()
 print(number)
+
+def check_weather():
+    temperature = 55
+    if temperature > 30:
+        print("It's hot!")
+    else:
+        print("Nice weather!")
+
+# Use the function
+check_weather()
+
+def scrore():
+    marks = 25
+    if marks > 33:
+        print("he is pass")
+    else:
+        print("fail")    
+
+scrore()       
+
+def add (a,b):
+    print(a+b)
+
+print_result = add(4,4)
+print(print_result) # it will not print u cant store
+
+def multi (a,b,c):
+    return a*b*c
+
+result = multi(2,2,2)
+#now u can store it 
+print(result)  
