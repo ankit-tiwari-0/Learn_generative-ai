@@ -490,3 +490,40 @@ print(student1.age)
 # Ankit
 # Delhi University
 # 21
+
+
+
+#-----------------------------------------+++++++++++++++++++++++
+
+#We use class attributes when we want to store a common value that is shared by all objects of a class,
+#  instead of assigning the same value separately to every object.
+
+class Student:
+
+    # CLASS ATTRIBUTE
+    # Ye class ke andar hai, lekin __init__ ke bahar.
+    # Iski value sabhi students ke liye common hai.
+    college = "Delhi University"
+
+    def __init__(self, name, age):
+
+        # INSTANCE ATTRIBUTES
+        # Ye har object ke liye alag-alag hongi.
+        self.name = name
+        self.age = age
+
+    def show_details(self):
+        print(f"Name: {self.name}")
+        print(f"Age: {self.age}")
+        print(f"College: {self.college}")
+
+
+# Creating objects
+student1 = Student("Ankit", 20)
+student2 = Student("Rahul", 22)
+
+
+# Calling methods
+student1.show_details()
+print("----------------")
+student2.show_details()
